@@ -36,6 +36,16 @@ class HW3Display extends JPanel {
 
         Graphics2D g2 = (Graphics2D) g;
 
+        g2.setRenderingHint(
+            RenderingHints.KEY_ANTIALIASING,
+            RenderingHints.VALUE_ANTIALIAS_ON
+        );
+
+        g2.setRenderingHint(
+            RenderingHints.KEY_TEXT_ANTIALIASING,
+            RenderingHints.VALUE_TEXT_ANTIALIAS_ON
+        );
+
         Color topColor = new Color(90, 100, 90);    // 윗부분 어두운 회색-녹색 느낌
         Color bottomColor = new Color(170, 180, 170); // 아랫부분 더 밝은 회색
 
@@ -71,11 +81,17 @@ class HW3Display extends JPanel {
         
         g.setColor(Color.BLACK);
         
-        int fontSize = (int)(H * 0.50);
+        int fontSize = Math.max(1, (int)(H * 0.50));
         Font font = new Font("Arial", Font.PLAIN, fontSize);
 
-        // Graphics2D g2 = (Graphics2D) g;
+        while (g2.getFontMetrics(font).stringWidth(text) > W * 0.8
+                && fontSize > 1) {
+            fontSize--;
+            font = new Font("Arial", Font.PLAIN, fontSize);
+        }
+
         g2.setFont(font);
+
 
         FontMetrics fm = g2.getFontMetrics();
         int textWidth = fm.stringWidth(text);
@@ -139,6 +155,16 @@ public class App extends JFrame implements ActionListener {
             	        }
 
             	 	    Graphics2D g2 = (Graphics2D) g.create();
+
+                        g2.setRenderingHint(
+                            RenderingHints.KEY_ANTIALIASING,
+                            RenderingHints.VALUE_ANTIALIAS_ON
+                        );
+
+                        g2.setRenderingHint(
+                            RenderingHints.KEY_TEXT_ANTIALIASING,
+                            RenderingHints.VALUE_TEXT_ANTIALIAS_ON
+                        );
                         
             	        int W = getWidth();
             	        int H = getHeight();
@@ -244,22 +270,22 @@ public class App extends JFrame implements ActionListener {
 		// TODO Auto-generated method stub
 		String cmd = e.getActionCommand();
 		
-		if (cmd.length() == 1 && "0123456789".contains(cmd)) {
-			display.setText("0");
-			storedValue=0; operator=""; startNew=true; return;
-		}
-		
-		if ("0123456789".contains(cmd)) {
-			// 처음 문자 입력되는 경우
-			if (startNew || display.getTextValue().equals("0")) {
+		if (cmd.equals("C")) {
+            display.setText("0");
+            storedValue=0; operator=""; startNew=true; return;
+        }
+
+        if (cmd.length() == 1 && "0123456789".contains(cmd)) {
+            // 처음 문자 입력되는 경우
+            if (startNew || display.getTextValue().equals("0")) {
                 display.setText(cmd);
             }
-			// 숫자 추가되는 경우
-			else {
+            // 숫자 추가되는 경우
+            else {
                 display.setText(display.getTextValue() + cmd);
             }
             startNew = false; return;
-		}
+        }
 		
 		if (cmd.equals("=")) {
 			if (startNew) return;
