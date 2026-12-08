@@ -176,6 +176,7 @@ public class App extends JFrame implements ActionListener {
             	 	}
             	};
             	b.setFont(new Font("Arial", Font.BOLD, 26));
+                b.setEnabled(!btnNames[idx].isEmpty());
 
             	b.addActionListener(this);
 
@@ -243,7 +244,7 @@ public class App extends JFrame implements ActionListener {
 		// TODO Auto-generated method stub
 		String cmd = e.getActionCommand();
 		
-		if (cmd.equals("C")) {
+		if (cmd.length() == 1 && "0123456789".contains(cmd)) {
 			display.setText("0");
 			storedValue=0; operator=""; startNew=true; return;
 		}
