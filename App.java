@@ -14,7 +14,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-class HW3Display extends JPanel {
+class JAVADisplay extends JPanel {
 	private String text = "0";
 	
 	public void setText(String s) {
@@ -111,7 +111,7 @@ public class App extends JFrame implements ActionListener {
     private final int BASE_H = 560;
 
     private JPanel ui;  // 실제 UI 컴포넌트들이 들어가는 패널
-    private HW3Display display = new HW3Display();
+    private JAVADisplay display = new JAVADisplay();
     private JButton[] buttons = new JButton[16];
 
     private int storedValue = 0;
@@ -119,7 +119,7 @@ public class App extends JFrame implements ActionListener {
     private boolean startNew = true;
 	
 	App() {
-		setTitle("HW3 Calculator");
+		setTitle("JAVA Calculator");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(400, 560);
 		// setMinimumSize(new Dimension(320, 420));
